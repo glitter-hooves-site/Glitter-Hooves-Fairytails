@@ -72,6 +72,8 @@ astro.config.mjs                  site URL, sitemap integration
 ### Add an event
 Edit `src/data/events.ts`. Append to `RAW_EVENTS` — order doesn't matter, the module sorts by date and drops past events automatically. Use `displayMonth`/`displayDay` overrides instead of a date for recurring or TBA experiences. Set `rsvpUrl` for external registration links; the RSVP button renders automatically when present. Event schema JSON-LD is emitted for any event with a real date.
 
+Only `slug` and `title` are required. `time`, `price`, `seats`, `details` (a sentence or two) and `includes` (a bullet list) each render only when present, so a listing can be as bare as a title and a date. For a multi-day event set `endDate` too: it keeps the event listed through its last day and adds `endDate` to the JSON-LD. A date range doesn't fit the big day number, so show it in `displayMonth` (`'Dec 12–13'`) with `displayDay: ''` to keep every date box the same height.
+
 Dates use the `localDate` helper, **never** `new Date('YYYY-MM-DD')`:
 
 ```ts

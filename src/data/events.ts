@@ -30,6 +30,9 @@ export const FARM_LOCATION: EventLocation = {
 export interface Event {
   /** Real date if known. Omit for recurring/undated experiences. */
   date?: Date;
+  /** Last day of a multi-day event. The event stays listed through this
+   *  day rather than dropping off after `date`. */
+  endDate?: Date;
   /** Override for the small top label in the date box (defaults to short month name from `date`). */
   displayMonth?: string;
   /** Override for the large number in the date box (defaults to day-of-month from `date`; empty string hides it). */
@@ -47,9 +50,15 @@ export interface Event {
    *  posts and Eventbrite descriptions. */
   slug: string;
   title: string;
-  time: string;
-  price: string;
-  seats: string;
+  /** Everything below is optional: a listing can be as little as a title
+   *  and a date, and each part renders only when it is present. */
+  time?: string;
+  price?: string;
+  seats?: string;
+  /** A sentence or two describing the event. */
+  details?: string;
+  /** Short bullet points: what's included, what to expect. */
+  includes?: string[];
   rsvpUrl?: string;
   /** Only for events NOT at the farm. Defaults to FARM_LOCATION. */
   location?: EventLocation;
@@ -85,7 +94,7 @@ function localDate(iso: string): Date {
  * happening. Asking Intl for the date in FARM_TZ pins it to the farm's own
  * day and handles DST for free. The 'en-CA' locale formats as YYYY-MM-DD.
  */
-function todayAtFarm(): string {
+export function todayAtFarm(): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: FARM_TZ,
     year: 'numeric',
@@ -102,6 +111,21 @@ const RAW_EVENTS: Event[] = [
     location: { name: 'Durham Convention Center', street: '301 W Morgan St', locality: 'Durham', region: 'NC', postalCode: '27701' } },
   { date: localDate('2026-09-05'), slug: 'splash-into-school', title: 'Splash Into School',                 time: '12–3 PM',        price: '$20/child · adults & under 2 free',                                 seats: '35 tickets available', rsvpUrl: 'https://www.eventbrite.com/e/splash-into-school-tickets-1997153712516' },
   { date: localDate('2026-10-03'), slug: 'witchy-woodland-harvest-moon', title: 'Witchy Woodland: Harvest Moon Edition', time: '7:30–10:30 PM', price: '$45 early bird (first 10) · $55 general', seats: 'Advance tickets only', rsvpUrl: 'https://www.eventbrite.com/e/witchy-woodland-harvest-moon-edition-tickets-2000487364559?aff=erelpanelorg' },
+  // ---- Christmas at the Farm 2026 ----
+  { date: localDate('2026-10-01'), endDate: localDate('2026-12-31'), displayMonth: 'Oct–Dec', displayDay: '', slug: 'hooves-through-the-holidays-toy-drive', title: 'Hooves Through the Holidays Toy Drive',
+    details: 'Collecting new items for children and teens in foster care and kinship families.' },
+  { date: localDate('2026-12-05'), slug: 'pajamas-and-pasture-christmas', title: 'Pajamas & Pasture: Christmas Edition', time: '6:00–8:30 PM',
+    details: 'Cozy movie night on the farm with hot cocoa, goats, and Christmas cheer.' },
+  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
+    details: 'A sensory-friendly holiday experience.' },
+  { displayMonth: 'Fridays', displayDay: '', slug: 'christmas-farm-visits', title: 'Christmas Farm Visits', time: 'Starting Nov 28 · 5:30–7:30 PM', price: '$25 per family (up to 5 people)',
+    includes: ['Christmas lights & décor', 'Goat visits', 'Christmas photo spots', 'Take all the pictures you want with your own phone or camera'] },
+  { displayMonth: 'Select dates', displayDay: '', slug: 'santa-at-the-farm', title: 'Santa at the Farm', price: '$40 per family (up to 5 people)',
+    includes: ['Everything in the Christmas Farm Visit', 'Visit with Santa', 'Own-phone photos', 'Relaxed, sensory-friendly setting'] },
+  { displayMonth: 'By appt', displayDay: '', slug: 'private-santa-experience', title: 'Private Santa Experience', price: '$75 per family (up to 5 people) · $5 each additional',
+    includes: ['Private 15–20 minute Santa visit', 'Christmas farm experience', 'No lines, no rushing', 'Calmer, more personal experience'] },
+  { displayMonth: 'TBA', displayDay: '', slug: 'free-photo-visits-foster-kinship', title: 'Free Photo Visits for Foster & Kinship Families', price: 'Free', seats: 'Registration required',
+    details: 'Two select dates, to be announced. Sponsored through Hooves Through the Holidays.' },
   { displayMonth: 'Sundays', displayDay: '', slug: 'teen-reset', title: 'Teen Reset',                time: '3–5 PM',         price: '$125/month · $110 founding family rate',                            seats: 'Small Group',                 rsvpUrl: 'https://form.jotform.com/261996546533066' },
   { displayMonth: 'Weekly', displayDay: '', slug: 'farm-connection-visits', title: 'Farm Connection Visits',     time: 'Varies',         price: '$45 includes 1 adult & 1 child · Additional: $30/child, $10/adult', seats: 'Private Experience' },
 ];
@@ -150,7 +174,7 @@ export function toISODate(d: Date): string {
 function sortAndFilter(events: Event[]): Event[] {
   const today = todayAtFarm();
   return events
-    .filter(ev => !ev.date || toISODate(ev.date) >= today)
+    .filter(ev => !ev.date || toISODate(ev.endDate ?? ev.date) >= today)
     .sort((a, b) => {
       if (a.date && b.date) return a.date.getTime() - b.date.getTime();
       if (a.date) return -1;

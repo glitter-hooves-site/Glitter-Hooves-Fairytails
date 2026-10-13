@@ -185,6 +185,8 @@ section { padding: 5rem 2rem; }
 .event-date-box .day { font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .event-info h2 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--forest); margin-bottom: 0.2rem; }
 .event-info p { font-size: 0.85rem; color: var(--text-muted); }
+.event-info .event-details { margin-top: 0.35rem; color: var(--text); }
+.event-includes { margin: 0.45rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--text); line-height: 1.5; }
 .event-meta { display: flex; flex-direction: column; gap: 0.3rem; align-items: stretch; }
 .event-badge { display: block; width: 100%; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.35rem 0.7rem; border-radius: 0.75rem; line-height: 1.4; text-align: center; white-space: normal; word-break: break-word; }
 .event-seats { text-align: right; }

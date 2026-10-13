@@ -10,6 +10,7 @@ const eventJsonLd = EVENTS
     '@type': 'Event',
     name: ev.title,
     startDate: toISODate(ev.date!),
+    ...(ev.endDate ? { endDate: toISODate(ev.endDate) } : {}),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
     location: (loc => ({
@@ -44,14 +45,20 @@ const eventJsonLd = EVENTS
           </div>
           <div class="event-info">
             <h2>{ev.title}</h2>
-            <p>🕐 {ev.time} &nbsp;·&nbsp; 📍 {(ev.location ?? FARM_LOCATION).name}</p>
+            <p>{ev.time && <>🕐 {ev.time} &nbsp;·&nbsp; </>}📍 {(ev.location ?? FARM_LOCATION).name}</p>
+            {ev.details && <p class="event-details">{ev.details}</p>}
+            {ev.includes && (
+              <ul class="event-includes">
+                {ev.includes.map(item => <li>{item}</li>)}
+              </ul>
+            )}
           </div>
           <div class="event-meta">
-            <span class={`event-badge ${free ? 'badge-free' : 'badge-paid'}`}>{ev.price}</span>
+            {ev.price && <span class={`event-badge ${free ? 'badge-free' : 'badge-paid'}`}>{ev.price}</span>}
             {ev.rsvpUrl && (
               <a class="btn-rsvp" href={ev.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP</a>
             )}
-            <span class="event-seats">{ev.seats}</span>
+            {ev.seats && <span class="event-seats">{ev.seats}</span>}
           </div>
         </div>
       );
