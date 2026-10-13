@@ -180,8 +180,10 @@ section { padding: 5rem 2rem; }
   border-color: var(--sage);
   box-shadow: 0 0 0 3px rgba(122,158,126,0.28);
 }
-.event-date-box { background: var(--sage); color: white; border-radius: 0.75rem; padding: 0.6rem; text-align: center; min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
-.event-date-box .month { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.event-date-box { background: var(--sage); color: white; border-radius: 0.75rem; padding: 0.6rem 0.2rem; text-align: center; min-height: 72px; display: flex; flex-direction: column; justify-content: center; gap: 0.25rem; }
+/* Word labels ("Sundays", "Select dates") have to fit the narrow mobile
+   box; text wider than its box can't center and spills out the right. */
+.event-date-box .month { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
 .event-date-box .day { font-size: 1.6rem; font-weight: 700; line-height: 1; }
 .event-info h2 { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--forest); margin-bottom: 0.2rem; }
 .event-info p { font-size: 0.85rem; color: var(--text-muted); }
