@@ -1,5 +1,5 @@
 ---
-import { EVENTS, eventMonthLabel, eventDayLabel, toISODate, FARM_LOCATION } from '../data/events.ts';
+import { EVENTS, EVENT_SECTIONS, eventMonthLabel, eventDayLabel, toISODate, FARM_LOCATION } from '../data/events.ts';
 
 // Event schema JSON-LD — only for events with a real date, so search
 // engines can surface them as rich results.
@@ -25,7 +25,7 @@ const eventJsonLd = EVENTS
         addressCountry: 'US',
       },
     }))(ev.location ?? FARM_LOCATION),
-    ...(ev.rsvpUrl ? { url: ev.rsvpUrl } : {}),
+    ...((ev.rsvpUrl ?? ev.rsvpLinks?.[0]?.url) ? { url: ev.rsvpUrl ?? ev.rsvpLinks![0].url } : {}),
   }));
 ---
 {eventJsonLd.map(ld => (
@@ -33,36 +33,45 @@ const eventJsonLd = EVENTS
 ))}
 <div class="events-layout">
   <div class="event-list fade-up">
-    {EVENTS.map(ev => {
-      const free = ev.price === 'Free';
-      const month = eventMonthLabel(ev);
-      const day = eventDayLabel(ev);
-      return (
-        <div class="event-item" id={ev.slug}>
-          <div class="event-date-box">
-            <div class="month">{month}</div>
-            {day && <div class="day">{day}</div>}
-          </div>
-          <div class="event-info">
-            <h2>{ev.title}</h2>
-            <p>{ev.time && <>🕐 {ev.time} &nbsp;·&nbsp; </>}📍 {(ev.location ?? FARM_LOCATION).name}</p>
-            {ev.details && <p class="event-details">{ev.details}</p>}
-            {ev.includes && (
-              <ul class="event-includes">
-                {ev.includes.map(item => <li>{item}</li>)}
-              </ul>
-            )}
-          </div>
-          <div class="event-meta">
-            {ev.price && <span class={`event-badge ${free ? 'badge-free' : 'badge-paid'}`}>{ev.price}</span>}
-            {ev.rsvpUrl && (
-              <a class="btn-rsvp" href={ev.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP</a>
-            )}
-            {ev.seats && <span class="event-seats">{ev.seats}</span>}
-          </div>
-        </div>
-      );
-    })}
+    {EVENT_SECTIONS.map(section => (
+      <section class="event-group" aria-labelledby={`group-${section.id}`}>
+        <h2 class="event-group-title" id={`group-${section.id}`}>{section.title}</h2>
+        {section.events.map(ev => {
+          const free = ev.price === 'Free';
+          const month = eventMonthLabel(ev);
+          const day = eventDayLabel(ev);
+          return (
+            <div class="event-item" id={ev.slug}>
+              <div class="event-date-box">
+                <div class="month">{month}</div>
+                {day && <div class="day">{day}</div>}
+              </div>
+              <div class="event-info">
+                <h3>{ev.title}</h3>
+                <p>{ev.time && <>🕐 {ev.time} &nbsp;·&nbsp; </>}📍 {(ev.location ?? FARM_LOCATION).name}</p>
+                {ev.details && <p class="event-details">{ev.details}</p>}
+                {ev.includes && (
+                  <ul class="event-includes">
+                    {ev.includes.map(item => <li>{item}</li>)}
+                  </ul>
+                )}
+              </div>
+              <div class="event-meta">
+                {ev.price && <span class={`event-badge ${free ? 'badge-free' : 'badge-paid'}`}>{ev.price}</span>}
+                {ev.rsvpUrl && (
+                  <a class="btn-rsvp" href={ev.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP</a>
+                )}
+                {ev.rsvpLinks?.map(link => (
+                  <a class="btn-rsvp" href={link.url} target="_blank" rel="noopener noreferrer"
+                     aria-label={`RSVP for ${ev.title}: ${link.label}`}>{link.label}</a>
+                ))}
+                {ev.seats && <span class="event-seats">{ev.seats}</span>}
+              </div>
+            </div>
+          );
+        })}
+      </section>
+    ))}
   </div>
 
   <div class="booking-card fade-up">
