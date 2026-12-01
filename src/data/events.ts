@@ -114,6 +114,12 @@ const RAW_EVENTS: Event[] = [
   // ---- Christmas at the Farm 2026 ----
   { date: localDate('2026-10-01'), endDate: localDate('2026-12-31'), displayMonth: 'Oct–Dec', displayDay: '', slug: 'hooves-through-the-holidays-toy-drive', title: 'Hooves Through the Holidays Toy Drive',
     details: 'Collecting new items for children and teens in foster care and kinship families.' },
+  // Three Friday nights. One row: date = first night, endDate = last, so it
+  // stays listed until Dec 18. The nights themselves are spelled out in `time`.
+  { date: localDate('2026-12-04'), endDate: localDate('2026-12-18'), displayMonth: 'Fridays', displayDay: '', slug: 'twinkling-trails', title: 'Twinkling Trails: Hooves Through the Holidays', time: 'Dec 4, 11 & 18 · 5–7 PM',
+    price: '$15/person (ages 3+) · $50 family of four · under 3 free', seats: 'Advance reservations required',
+    details: 'A sensory-friendly Christmas village with twinkling lights, hands-on activities, goats, hot cocoa, and Santa on select nights. Entirely outdoors, so dress warmly.',
+    rsvpUrl: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-friday-tickets-2005589914423' },
   { date: localDate('2026-12-05'), slug: 'pajamas-and-pasture-christmas', title: 'Pajamas & Pasture: Christmas Edition', time: '6:00–8:30 PM',
     details: 'Cozy movie night on the farm with hot cocoa, goats, and Christmas cheer.' },
   { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
