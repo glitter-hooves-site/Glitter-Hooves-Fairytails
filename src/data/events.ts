@@ -143,8 +143,6 @@ const RAW_EVENTS: Event[] = [
       { label: 'Fridays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-friday-tickets-2005589914423' },
       { label: 'Sundays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-sunday-tickets-2005589895366' },
     ] },
-  { date: localDate('2026-12-05'), slug: 'pajamas-and-pasture-christmas', group: 'christmas', title: 'Pajamas & Pasture: Christmas Edition', time: '6:00–8:30 PM',
-    details: 'Cozy movie night on the farm with hot cocoa, goats, and Christmas cheer.' },
   { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
     details: 'A sensory-friendly holiday experience.',
     rsvpLinks: [
