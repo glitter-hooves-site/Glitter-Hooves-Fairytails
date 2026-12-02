@@ -31,7 +31,9 @@ export const FARM_LOCATION: EventLocation = {
  *  current events is not shown, so a seasonal one like Christmas simply
  *  disappears once its last event has passed. */
 export const EVENT_GROUPS = [
-  { id: 'christmas',  title: 'Christmas at the Farm' },
+  // lastDay hides the whole section (every event in it, dated or not) once
+  // it has passed. The nightly rebuild picks it up on Dec 26 automatically.
+  { id: 'christmas',  title: 'Christmas at the Farm', lastDay: '2026-12-25' },
   { id: 'upcoming',   title: 'Upcoming events' },
   { id: 'year-round', title: 'Year-round' },
   { id: 'give-back',  title: 'Give back' },
@@ -204,6 +206,10 @@ function sortAndFilter(events: Event[]): Event[] {
   const today = todayAtFarm();
   return events
     .filter(ev => !ev.date || toISODate(ev.endDate ?? ev.date) >= today)
+    .filter(ev => {
+      const group = EVENT_GROUPS.find(g => g.id === (ev.group ?? 'upcoming'));
+      return !group || !('lastDay' in group) || group.lastDay >= today;
+    })
     .sort((a, b) => {
       if (a.date && b.date) return a.date.getTime() - b.date.getTime();
       if (a.date) return -1;
