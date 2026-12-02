@@ -149,9 +149,6 @@ const RAW_EVENTS: Event[] = [
       { label: 'Dec 12', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-12th-tickets-2004972541845' },
       { label: 'Dec 13', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-13th-tickets-2004973017267' },
     ] },
-  // endDate is a placeholder: the flyer gives no last Friday. Update it once known.
-  { date: localDate('2026-11-28'), endDate: localDate('2026-12-31'), displayMonth: 'Fridays', displayDay: '', slug: 'christmas-farm-visits', group: 'christmas', title: 'Christmas Farm Visits', time: 'Starting Nov 28 · 5:30–7:30 PM', price: '$25 per family (up to 5 people)',
-    includes: ['Christmas lights & décor', 'Goat visits', 'Christmas photo spots', 'Take all the pictures you want with your own phone or camera'] },
   { displayMonth: 'Select dates', displayDay: '', slug: 'santa-at-the-farm', group: 'christmas', title: 'Santa at the Farm', price: '$40 per family (up to 5 people)',
     includes: ['Everything in the Christmas Farm Visit', 'Visit with Santa', 'Own-phone photos', 'Relaxed, sensory-friendly setting'] },
   { displayMonth: 'By appt', displayDay: '', slug: 'private-santa-experience', group: 'christmas', title: 'Private Santa Experience', price: '$75 per family (up to 5 people) · $5 each additional',
