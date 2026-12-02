@@ -491,3 +491,7 @@ footer.site-footer .footer-newsletter button:hover { background: var(--forest); 
 .field-error { display: none; color: #ffb3ae; font-size: 0.78rem; margin-top: 0.3rem; font-weight: 700; }
 .field-error.visible { display: block; }
 input.invalid, select.invalid, textarea.invalid { border-color: #ffb3ae !important; background: rgba(255,120,100,0.15) !important; }
+
+/* The Farm Connection Visits RSVP is a <button>, not a link: drop the
+   browser's default button border and font so it matches the others. */
+button.btn-rsvp { border: none; font-family: inherit; cursor: pointer; }
