@@ -150,7 +150,7 @@ const RAW_EVENTS: Event[] = [
       { label: 'Dec 13', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-13th-tickets-2004973017267' },
     ] },
   { displayMonth: 'Select dates', displayDay: '', slug: 'santa-at-the-farm', group: 'christmas', title: 'Santa at the Farm', price: '$40 per family (up to 5 people)',
-    includes: ['Everything in the Christmas Farm Visit', 'Visit with Santa', 'Own-phone photos', 'Relaxed, sensory-friendly setting'] },
+    includes: ['Christmas lights, décor & goat visits', 'Visit with Santa', 'Own-phone photos', 'Relaxed, sensory-friendly setting'] },
   { displayMonth: 'By appt', displayDay: '', slug: 'private-santa-experience', group: 'christmas', title: 'Private Santa Experience', price: '$75 per family (up to 5 people) · $5 each additional',
     includes: ['Private 15–20 minute Santa visit', 'Christmas farm experience', 'No lines, no rushing', 'Calmer, more personal experience'] },
   { displayMonth: 'TBA', displayDay: '', slug: 'free-photo-visits-foster-kinship', group: 'christmas', title: 'Free Photo Visits for Foster & Kinship Families', price: 'Free', seats: 'Registration required',
