@@ -138,7 +138,7 @@ const RAW_EVENTS: Event[] = [
   // week, so one row carries a booking button for each.
   { date: localDate('2026-12-03'), endDate: localDate('2026-12-24'), displayMonth: 'Dec 3–24', displayDay: '', slug: 'twinkling-trails', title: 'Twinkling Trails', group: 'christmas',
     time: 'Thursdays, Fridays & Sundays · 5–7 PM',
-    price: '$15/person (ages 3+) · $50 family of four · under 3 free', seats: 'Advance reservations required',
+    price: '$15/person (ages 3+) · $50 family of four · under 3 free',
     details: 'A sensory-friendly Christmas village with twinkling lights, hands-on activities, goats, hot cocoa, and Santa on select nights. Entirely outdoors, so dress warmly.',
     rsvpLinks: [
       { label: 'Thursdays', url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-tickets-2005575624682' },
