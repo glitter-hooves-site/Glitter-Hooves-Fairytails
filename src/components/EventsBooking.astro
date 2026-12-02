@@ -61,6 +61,9 @@ const eventJsonLd = EVENTS
                 {ev.rsvpUrl && (
                   <a class="btn-rsvp" href={ev.rsvpUrl} target="_blank" rel="noopener noreferrer">RSVP</a>
                 )}
+                {ev.rsvpForm && (
+                  <button type="button" class="btn-rsvp" data-open-booking aria-label={`RSVP for ${ev.title}`}>RSVP</button>
+                )}
                 {ev.rsvpLinks?.map(link => (
                   <a class="btn-rsvp" href={link.url} target="_blank" rel="noopener noreferrer"
                      aria-label={`RSVP for ${ev.title}: ${link.label}`}>{link.label}</a>
@@ -74,8 +77,10 @@ const eventJsonLd = EVENTS
     ))}
   </div>
 
-  <div class="booking-card fade-up">
-    <h2>Reserve Farm Connection Visit</h2>
+  <!-- Hidden until someone taps the Farm Connection Visits RSVP button. -->
+  <dialog class="booking-card booking-dialog" id="bookingDialog" aria-labelledby="bookingTitle">
+    <button type="button" class="booking-close" aria-label="Close">✕</button>
+    <h2 id="bookingTitle">Reserve Farm Connection Visit</h2>
     <p>Fill out the form and we'll confirm your reservation within 24 hours.</p>
     <form id="bookingForm" action="https://formspree.io/f/maqavneq" method="POST" novalidate>
       <input type="hidden" name="event" value="Farm Connection Visit" />
@@ -138,8 +143,18 @@ const eventJsonLd = EVENTS
     <div class="success-message" id="successMsg">
       🌿 Thank you! We've received your request and will be in touch within 24 hours.
     </div>
-  </div>
+  </dialog>
 </div>
+
+<script>
+  // <dialog> gives Escape-to-close and focus trapping for free.
+  const bookingDialog = document.getElementById('bookingDialog') as HTMLDialogElement;
+  document.querySelectorAll('[data-open-booking]').forEach(btn =>
+    btn.addEventListener('click', () => bookingDialog.showModal()));
+  bookingDialog.querySelector('.booking-close')!.addEventListener('click', () => bookingDialog.close());
+  // Clicking the dimmed area outside the form closes it.
+  bookingDialog.addEventListener('click', e => { if (e.target === bookingDialog) bookingDialog.close(); });
+</script>
 
 <script>
   // Shared links land as /events/#teen-reset. Getting the visitor onto the
