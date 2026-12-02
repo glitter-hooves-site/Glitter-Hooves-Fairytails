@@ -147,7 +147,7 @@ const RAW_EVENTS: Event[] = [
       { label: 'Fridays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-friday-tickets-2005589914423' },
       { label: 'Sundays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-sunday-tickets-2005589895366' },
     ] },
-  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
+  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM', price: '$25/person · $45 for two · $70 family of four · under 3 free',
     details: 'A sensory-friendly holiday experience.',
     rsvpLinks: [
       { label: 'Dec 12', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-12th-tickets-2004972541845' },
