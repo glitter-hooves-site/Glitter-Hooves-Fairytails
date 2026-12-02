@@ -31,12 +31,12 @@ export const FARM_LOCATION: EventLocation = {
  *  current events is not shown, so a seasonal one like Christmas simply
  *  disappears once its last event has passed. */
 export const EVENT_GROUPS = [
+  { id: 'give-back',  title: 'Give back', lastDay: '2026-12-25' },
   // lastDay hides the whole section (every event in it, dated or not) once
   // it has passed. The nightly rebuild picks it up on Dec 26 automatically.
   { id: 'christmas',  title: 'Christmas at the Farm', lastDay: '2026-12-25' },
   { id: 'upcoming',   title: 'Upcoming events' },
   { id: 'year-round', title: 'Year-round' },
-  { id: 'give-back',  title: 'Give back', lastDay: '2026-12-25' },
 ] as const;
 
 export type EventGroupId = (typeof EVENT_GROUPS)[number]['id'];
