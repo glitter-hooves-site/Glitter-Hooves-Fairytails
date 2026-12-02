@@ -132,7 +132,7 @@ const RAW_EVENTS: Event[] = [
   { date: localDate('2026-09-05'), slug: 'splash-into-school', title: 'Splash Into School',                 time: '12–3 PM',        price: '$20/child · adults & under 2 free',                                 seats: '35 tickets available', rsvpUrl: 'https://www.eventbrite.com/e/splash-into-school-tickets-1997153712516' },
   { date: localDate('2026-10-03'), slug: 'witchy-woodland-harvest-moon', title: 'Witchy Woodland: Harvest Moon Edition', time: '7:30–10:30 PM', price: '$45 early bird (first 10) · $55 general', seats: 'Advance tickets only', rsvpUrl: 'https://www.eventbrite.com/e/witchy-woodland-harvest-moon-edition-tickets-2000487364559?aff=erelpanelorg' },
   // ---- Christmas at the Farm 2026 ----
-  { date: localDate('2026-10-01'), endDate: localDate('2026-12-31'), displayMonth: 'Oct–Dec', displayDay: '', slug: 'hooves-through-the-holidays-toy-drive', group: 'give-back', title: 'Hooves Through the Holidays Toy Drive',
+  { date: localDate('2026-10-01'), endDate: localDate('2026-12-25'), displayMonth: 'Oct–Dec', displayDay: '', slug: 'hooves-through-the-holidays-toy-drive', group: 'give-back', title: 'Hooves Through the Holidays Toy Drive',
     details: 'Collecting new items for children and teens in foster care and kinship families.' },
   // Twinkling Trails is sold as a separate Eventbrite listing per night of the
   // week, so one row carries a booking button for each.
