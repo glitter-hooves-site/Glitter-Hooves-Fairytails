@@ -74,6 +74,8 @@ export interface Event {
   /** Short bullet points: what's included, what to expect. */
   includes?: string[];
   rsvpUrl?: string;
+  /** An RSVP button that opens the on-site request form instead of a link. */
+  rsvpForm?: boolean;
   /** Several booking buttons on one row, for an event sold as separate
    *  listings (one per night or per day). Use instead of `rsvpUrl`. */
   rsvpLinks?: { label: string; url: string }[];
@@ -145,8 +147,8 @@ const RAW_EVENTS: Event[] = [
       { label: 'Fridays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-friday-tickets-2005589914423' },
       { label: 'Sundays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-sunday-tickets-2005589895366' },
     ] },
-  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
-    details: 'A sensory-friendly holiday experience.',
+  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM', price: '$25/person · $45 for two · $70 family of four · under 3 free',
+    details: 'A sensory-friendly holiday experience. Tickets include admission to the Twinkling Trails light trail.',
     rsvpLinks: [
       { label: 'Dec 12', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-12th-tickets-2004972541845' },
       { label: 'Dec 13', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-13th-tickets-2004973017267' },
@@ -158,7 +160,7 @@ const RAW_EVENTS: Event[] = [
   { displayMonth: 'TBA', displayDay: '', slug: 'free-photo-visits-foster-kinship', group: 'christmas', title: 'Free Photo Visits for Foster & Kinship Families', price: 'Free', seats: 'Registration required',
     details: 'Two select dates, to be announced. Sponsored through Hooves Through the Holidays.' },
   { displayMonth: 'Sundays', displayDay: '', slug: 'teen-reset', group: 'year-round', title: 'Teen Reset',                time: '3–5 PM',         price: '$125/month · $110 founding family rate',                            seats: 'Small Group',                 rsvpUrl: 'https://form.jotform.com/261996546533066' },
-  { displayMonth: 'Weekly', displayDay: '', slug: 'farm-connection-visits', group: 'year-round', title: 'Farm Connection Visits',     time: 'Varies',         price: '$45 includes 1 adult & 1 child · Additional: $30/child, $10/adult', seats: 'Private Experience' },
+  { displayMonth: 'Weekly', displayDay: '', slug: 'farm-connection-visits', group: 'year-round', title: 'Farm Connection Visits',     time: 'Varies',         price: '$45 includes 1 adult & 1 child · Additional: $30/child, $10/adult', seats: 'Private Experience', rsvpForm: true },
 ];
 
 // -------------------- helpers --------------------

@@ -168,7 +168,7 @@ section { padding: 5rem 2rem; }
 .exp-card .price { margin-top: 1.25rem; font-size: 1.1rem; font-weight: 700; color: var(--sage-dark); }
 .exp-card .price small { font-size: 0.75rem; color: var(--text-muted); font-weight: 400; }
 
-.events-layout { display: grid; grid-template-columns: 1fr 380px; gap: 3rem; align-items: start; }
+.events-layout { display: grid; grid-template-columns: 1fr; gap: 3rem; align-items: start; }
 .event-list { display: flex; flex-direction: column; gap: 2.5rem; }
 /* `section` carries site-wide page padding; these are sub-sections. */
 section.event-group { padding: 0; display: flex; flex-direction: column; gap: 1rem; }
@@ -216,6 +216,10 @@ section.event-group { padding: 0; display: flex; flex-direction: column; gap: 1r
 .btn-rsvp:hover { background: var(--forest); }
 
 .booking-card { background: var(--surface-deep); color: var(--text); border-radius: 1.5rem; padding: 2rem; position: sticky; top: 90px; }
+.booking-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); overflow-y: auto; border: none; }
+.booking-dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+.booking-close { position: absolute; top: 0.9rem; right: 0.9rem; width: 2rem; height: 2rem; border: none; border-radius: 50%; background: transparent; color: var(--text-muted); font-size: 1.1rem; cursor: pointer; }
+.booking-close:hover { background: rgba(0, 0, 0, 0.08); }
 .booking-card h2 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--forest); margin-bottom: 0.5rem; }
 .booking-card > p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1.5rem; line-height: 1.6; }
 .form-group { margin-bottom: 1rem; }
@@ -435,7 +439,6 @@ footer.site-footer .footer-newsletter button:hover { background: var(--forest); 
   .hero-image-stack { height: 320px; }
   .experience-grid { grid-template-columns: 1fr 1fr; }
   .events-layout { grid-template-columns: 1fr; }
-  .booking-card { position: static; }
 
   .nav-toggle { display: flex; }
   .nav-links {
