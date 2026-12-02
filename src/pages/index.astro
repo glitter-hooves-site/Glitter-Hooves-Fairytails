@@ -2,11 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PhotoMosaic from '../components/PhotoMosaic.astro';
 import { FEATURED_PHOTOS } from '../data/photos.ts';
-import { EVENTS, eventLongDate } from '../data/events.ts';
+import { EVENTS, eventLongDate, toISODate, todayAtFarm } from '../data/events.ts';
 
-// EVENTS is already sorted and filtered to upcoming; the first entry with
-// a real date is the next thing happening on the farm.
-const nextEvent = EVENTS.find(ev => ev.date);
+// EVENTS is sorted and filtered, but a multi-day event that has already
+// started (a toy drive running Oct–Dec) is still listed. "Next up" should
+// be the next thing to *begin*, so skip anything whose start has passed.
+const today = todayAtFarm();
+const nextEvent = EVENTS.find(ev => ev.date && toISODate(ev.date) >= today);
 ---
 <BaseLayout
   title="Glitter Hooves & Fairytails — Farm Experiences in Kittrell, NC"

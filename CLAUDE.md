@@ -72,6 +72,10 @@ astro.config.mjs                  site URL, sitemap integration
 ### Add an event
 Edit `src/data/events.ts`. Append to `RAW_EVENTS` — order doesn't matter, the module sorts by date and drops past events automatically. Use `displayMonth`/`displayDay` overrides instead of a date for recurring or TBA experiences. Set `rsvpUrl` for external registration links; the RSVP button renders automatically when present. Event schema JSON-LD is emitted for any event with a real date.
 
+Set `group` to place the event in a section of the events page: `'christmas'`, `'year-round'` or `'give-back'` (sections are defined in `EVENT_GROUPS`). Leave it off for an ordinary one-off; it goes under "Upcoming events". Empty sections aren't shown. An event sold as several separate listings (one per night, one per day) gets one row with `rsvpLinks: [{ label, url }, …]`, one button each, instead of `rsvpUrl`.
+
+Only `slug` and `title` are required. `time`, `price`, `seats`, `details` (a sentence or two) and `includes` (a bullet list) each render only when present, so a listing can be as bare as a title and a date. For a multi-day event set `endDate` too: it keeps the event listed through its last day and adds `endDate` to the JSON-LD. A date range doesn't fit the big day number, so show it in `displayMonth` (`'Dec 12–13'`) with `displayDay: ''` to keep every date box the same height.
+
 Dates use the `localDate` helper, **never** `new Date('YYYY-MM-DD')`:
 
 ```ts
@@ -119,7 +123,7 @@ Create `src/pages/new-page.astro`. Import and wrap content in `<BaseLayout title
 
 - **Photos go through `<Image>` from `astro:assets`, never a bare `<img>` with a `/images/...` path.** Source files live in `src/assets/images/` and are resolved via `image()` from `src/data/photos.ts`. Bare `<img>` skips optimization and drops `width`/`height`, which regresses both LCP and CLS.
 - **`public/` is for files that need a stable, unhashed URL** — `CNAME`, `robots.txt`, `favicon.svg`, `og-image.jpg`. Everything there is served raw at full size. Don't put content photos in it.
-- **Every page needs exactly one `<h1>`.** Use `<h1 class="section-title">` for the page's lead heading; `.section-title` styles the same regardless of tag. Subordinate headings step down without skipping — several CSS selectors are tag-based (`.exp-card h2`, `.event-info h2`, `.animal-card h2`, `.booking-card h2`), so changing a heading tag means updating its selector too.
+- **Every page needs exactly one `<h1>`.** Use `<h1 class="section-title">` for the page's lead heading; `.section-title` styles the same regardless of tag. Subordinate headings step down without skipping — several CSS selectors are tag-based (`.exp-card h2`, `.event-info h3`, `.animal-card h2`, `.booking-card h2`), so changing a heading tag means updating its selector too.
 - **Form submissions go to Formspree** (`https://formspree.io/f/maqavneq`). The booking form uses `fetch()` with `Accept: application/json` so the success message appears inline rather than navigating away. Don't switch back to a native form POST.
 - **Astro scripts in `<script>` blocks run on the client after streaming completes.** Event listeners must be attached after the elements exist; querying `document.getElementById` at the top of an inline script is fine because the script tag comes after the markup.
 - **The CSS token `--brown` was renamed to `--forest`** (it was a green hex all along). Don't reintroduce `--brown`.

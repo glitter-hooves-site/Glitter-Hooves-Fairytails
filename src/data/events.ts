@@ -27,9 +27,26 @@ export const FARM_LOCATION: EventLocation = {
   postalCode: '27544',
 };
 
+/** Sections of the events page, in display order. A section with no
+ *  current events is not shown, so a seasonal one like Christmas simply
+ *  disappears once its last event has passed. */
+export const EVENT_GROUPS = [
+  // lastDay hides the whole section (every event in it, dated or not) once
+  // it has passed. The nightly rebuild picks it up on Dec 26 automatically.
+  { id: 'give-back',  title: 'Give back', lastDay: '2026-12-25' },
+  { id: 'christmas',  title: 'Christmas at the Farm', lastDay: '2026-12-25' },
+  { id: 'upcoming',   title: 'Upcoming events' },
+  { id: 'year-round', title: 'Year-round' },
+] as const;
+
+export type EventGroupId = (typeof EVENT_GROUPS)[number]['id'];
+
 export interface Event {
   /** Real date if known. Omit for recurring/undated experiences. */
   date?: Date;
+  /** Last day of a multi-day event. The event stays listed through this
+   *  day rather than dropping off after `date`. */
+  endDate?: Date;
   /** Override for the small top label in the date box (defaults to short month name from `date`). */
   displayMonth?: string;
   /** Override for the large number in the date box (defaults to day-of-month from `date`; empty string hides it). */
@@ -47,10 +64,22 @@ export interface Event {
    *  posts and Eventbrite descriptions. */
   slug: string;
   title: string;
-  time: string;
-  price: string;
-  seats: string;
+  /** Everything below is optional: a listing can be as little as a title
+   *  and a date, and each part renders only when it is present. */
+  time?: string;
+  price?: string;
+  seats?: string;
+  /** A sentence or two describing the event. */
+  details?: string;
+  /** Short bullet points: what's included, what to expect. */
+  includes?: string[];
   rsvpUrl?: string;
+  /** Several booking buttons on one row, for an event sold as separate
+   *  listings (one per night or per day). Use instead of `rsvpUrl`. */
+  rsvpLinks?: { label: string; url: string }[];
+  /** Which section of the events page the event appears in. Omit for an
+   *  ordinary one-off event; it lands under "Upcoming events". */
+  group?: EventGroupId;
   /** Only for events NOT at the farm. Defaults to FARM_LOCATION. */
   location?: EventLocation;
 }
@@ -85,7 +114,7 @@ function localDate(iso: string): Date {
  * happening. Asking Intl for the date in FARM_TZ pins it to the farm's own
  * day and handles DST for free. The 'en-CA' locale formats as YYYY-MM-DD.
  */
-function todayAtFarm(): string {
+export function todayAtFarm(): string {
   return new Intl.DateTimeFormat('en-CA', {
     timeZone: FARM_TZ,
     year: 'numeric',
@@ -102,8 +131,34 @@ const RAW_EVENTS: Event[] = [
     location: { name: 'Durham Convention Center', street: '301 W Morgan St', locality: 'Durham', region: 'NC', postalCode: '27701' } },
   { date: localDate('2026-09-05'), slug: 'splash-into-school', title: 'Splash Into School',                 time: '12–3 PM',        price: '$20/child · adults & under 2 free',                                 seats: '35 tickets available', rsvpUrl: 'https://www.eventbrite.com/e/splash-into-school-tickets-1997153712516' },
   { date: localDate('2026-10-03'), slug: 'witchy-woodland-harvest-moon', title: 'Witchy Woodland: Harvest Moon Edition', time: '7:30–10:30 PM', price: '$45 early bird (first 10) · $55 general', seats: 'Advance tickets only', rsvpUrl: 'https://www.eventbrite.com/e/witchy-woodland-harvest-moon-edition-tickets-2000487364559?aff=erelpanelorg' },
-  { displayMonth: 'Sundays', displayDay: '', slug: 'teen-reset', title: 'Teen Reset',                time: '3–5 PM',         price: '$125/month · $110 founding family rate',                            seats: 'Small Group',                 rsvpUrl: 'https://form.jotform.com/261996546533066' },
-  { displayMonth: 'Weekly', displayDay: '', slug: 'farm-connection-visits', title: 'Farm Connection Visits',     time: 'Varies',         price: '$45 includes 1 adult & 1 child · Additional: $30/child, $10/adult', seats: 'Private Experience' },
+  // ---- Christmas at the Farm 2026 ----
+  { date: localDate('2026-10-01'), endDate: localDate('2026-12-25'), displayMonth: 'Oct–Dec', displayDay: '', slug: 'hooves-through-the-holidays-toy-drive', group: 'give-back', title: 'Hooves Through the Holidays Toy Drive',
+    details: 'Collecting new items for children and teens in foster care and kinship families.' },
+  // Twinkling Trails is sold as a separate Eventbrite listing per night of the
+  // week, so one row carries a booking button for each.
+  { date: localDate('2026-12-03'), endDate: localDate('2026-12-24'), displayMonth: 'Dec 3–24', displayDay: '', slug: 'twinkling-trails', title: 'Twinkling Trails', group: 'christmas',
+    time: 'Thursdays, Fridays & Sundays · 5–7 PM',
+    price: '$15/person (ages 3+) · $50 family of four · under 3 free',
+    details: 'A sensory-friendly Christmas village with twinkling lights, hands-on activities, goats, hot cocoa, and Santa on select nights. Entirely outdoors, so dress warmly.',
+    rsvpLinks: [
+      { label: 'Thursdays', url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-tickets-2005575624682' },
+      { label: 'Fridays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-friday-tickets-2005589914423' },
+      { label: 'Sundays',   url: 'https://www.eventbrite.com/e/hooves-through-the-holidays-twinkling-trails-sunday-tickets-2005589895366' },
+    ] },
+  { date: localDate('2026-12-12'), endDate: localDate('2026-12-13'), displayMonth: 'Dec 12–13', displayDay: '', slug: 'christmas-without-the-chaos', group: 'christmas', title: 'Christmas Without the Chaos', time: '3:30–6:30 PM',
+    details: 'A sensory-friendly holiday experience.',
+    rsvpLinks: [
+      { label: 'Dec 12', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-12th-tickets-2004972541845' },
+      { label: 'Dec 13', url: 'https://www.eventbrite.com/e/christmas-without-the-chaos-dec-13th-tickets-2004973017267' },
+    ] },
+  { displayMonth: 'Select dates', displayDay: '', slug: 'santa-at-the-farm', group: 'christmas', title: 'Santa at the Farm', price: '$40 per family (up to 5 people)',
+    includes: ['Christmas lights, décor & goat visits', 'Visit with Santa', 'Own-phone photos', 'Relaxed, sensory-friendly setting'] },
+  { displayMonth: 'By appt', displayDay: '', slug: 'private-santa-experience', group: 'christmas', title: 'Private Santa Experience', price: '$75 per family (up to 5 people) · $5 each additional',
+    includes: ['Private 15–20 minute Santa visit', 'Christmas farm experience', 'No lines, no rushing', 'Calmer, more personal experience'] },
+  { displayMonth: 'TBA', displayDay: '', slug: 'free-photo-visits-foster-kinship', group: 'christmas', title: 'Free Photo Visits for Foster & Kinship Families', price: 'Free', seats: 'Registration required',
+    details: 'Two select dates, to be announced. Sponsored through Hooves Through the Holidays.' },
+  { displayMonth: 'Sundays', displayDay: '', slug: 'teen-reset', group: 'year-round', title: 'Teen Reset',                time: '3–5 PM',         price: '$125/month · $110 founding family rate',                            seats: 'Small Group',                 rsvpUrl: 'https://form.jotform.com/261996546533066' },
+  { displayMonth: 'Weekly', displayDay: '', slug: 'farm-connection-visits', group: 'year-round', title: 'Farm Connection Visits',     time: 'Varies',         price: '$45 includes 1 adult & 1 child · Additional: $30/child, $10/adult', seats: 'Private Experience' },
 ];
 
 // -------------------- helpers --------------------
@@ -150,7 +205,11 @@ export function toISODate(d: Date): string {
 function sortAndFilter(events: Event[]): Event[] {
   const today = todayAtFarm();
   return events
-    .filter(ev => !ev.date || toISODate(ev.date) >= today)
+    .filter(ev => !ev.date || toISODate(ev.endDate ?? ev.date) >= today)
+    .filter(ev => {
+      const group = EVENT_GROUPS.find(g => g.id === (ev.group ?? 'upcoming'));
+      return !group || !('lastDay' in group) || group.lastDay >= today;
+    })
     .sort((a, b) => {
       if (a.date && b.date) return a.date.getTime() - b.date.getTime();
       if (a.date) return -1;
@@ -174,3 +233,9 @@ if (duplicateSlugs.length) {
 export const ALL_EVENTS: Event[] = RAW_EVENTS;
 
 export const EVENTS: Event[] = sortAndFilter(RAW_EVENTS);
+
+/** EVENTS split into the page's sections, in EVENT_GROUPS order, with empty
+ *  sections dropped. Order within a section is EVENTS' order. */
+export const EVENT_SECTIONS = EVENT_GROUPS
+  .map(group => ({ ...group, events: EVENTS.filter(ev => (ev.group ?? 'upcoming') === group.id) }))
+  .filter(section => section.events.length > 0);
