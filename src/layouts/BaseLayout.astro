@@ -10,6 +10,11 @@ interface Props {
   ogImage?: string;
 }
 
+const FACEBOOK_URL = 'https://www.facebook.com/p/Glitter-Hooves-and-Fairytails-61578447200488/';
+const SUBSTACK_URL = 'https://glitterhoovesandfairytails.substack.com/';
+// Built nightly, so the copyright year rolls over on its own.
+const year = new Date().getFullYear();
+
 const {
   title,
   description = 'A peaceful farm offering trauma-informed, neurodivergent-friendly experiences with gentle animals and nature.',
@@ -39,7 +44,8 @@ const localBusinessJsonLd = {
     addressCountry: 'US',
   },
   sameAs: [
-    'https://glitterhoovesandfairytails.substack.com/',
+    FACEBOOK_URL,
+    SUBSTACK_URL,
   ],
 };
 
@@ -51,7 +57,7 @@ const navLinks = [
   { href: '/experiences/', label: 'Experiences' },
   { href: '/events/', label: 'Events' },
   { href: '/gallery/', label: 'Gallery' },
-  { href: 'https://glitterhoovesandfairytails.substack.com/', label: 'Substack', external: true },
+  { href: SUBSTACK_URL, label: 'Substack', external: true },
   { href: '/shop/', label: 'Shop' },
   { href: '/donate/', label: 'Donate' },
 ];
@@ -112,8 +118,36 @@ const navLinks = [
 <footer class="site-footer">
   <div class="footer-logo">🐐 Glitter Hooves & Fairytails</div>
   <p>A peaceful space filled with gentle animals and healing moments.</p>
+  <nav class="footer-columns" aria-label="Footer">
+    <div>
+      <h2>Explore</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/animals/">Our Animals</a></li>
+        <li><a href="/experiences/">Experiences</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/shop/">Shop</a> · <a href="/donate/">Donate</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Visit</h2>
+      <ul>
+        <li><a href="/events/">Events &amp; booking</a></li>
+        <li><a href="/events/#farm-connection-visits">Farm Connection Visits</a></li>
+        <li>Kittrell, NC</li>
+        <li>Visits by appointment</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Connect</h2>
+      <ul>
+        <li><a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href={SUBSTACK_URL} target="_blank" rel="noopener noreferrer">Substack</a></li>
+      </ul>
+    </div>
+  </nav>
   <Newsletter />
-  <p style="margin-top:1.5rem;">© 2026 Glitter Hooves & Fairytails. All rights reserved.</p>
+  <p class="footer-legal">© {year} Glitter Hooves &amp; Fairytails · Made with 💜 in North Carolina</p>
 </footer>
 
 <GlitterCanvas />
