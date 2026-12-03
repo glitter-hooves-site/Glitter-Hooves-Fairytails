@@ -429,6 +429,16 @@ footer.site-footer { background: var(--surface-deep); color: var(--text); paddin
 footer.site-footer .footer-logo { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--forest); margin-bottom: 0.5rem; }
 footer.site-footer p { font-size: 0.875rem; color: var(--text-muted); line-height: 1.8; }
 footer.site-footer a { color: var(--sage-dark); text-decoration: none; font-weight: 700; }
+.footer-columns { display: grid; grid-template-columns: repeat(3, auto); justify-content: center; gap: 2rem 5rem; margin: 2.25rem auto 0; text-align: left; }
+.footer-columns h2 { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage-dark); margin-bottom: 0.75rem; }
+.footer-columns ul { list-style: none; }
+.footer-columns li { font-size: 0.875rem; color: var(--text-muted); line-height: 2; }
+footer.site-footer .footer-columns a { font-weight: 400; color: var(--text); }
+footer.site-footer .footer-columns a:hover { color: var(--sage-dark); text-decoration: underline; }
+footer.site-footer .footer-legal { margin-top: 1.5rem; font-size: 0.8rem; }
+@media (max-width: 600px) {
+  .footer-columns { grid-template-columns: 1fr 1fr; gap: 1.75rem 1.5rem; }
+}
 footer.site-footer .footer-newsletter {
   max-width: 480px;
   margin: 2rem auto;
