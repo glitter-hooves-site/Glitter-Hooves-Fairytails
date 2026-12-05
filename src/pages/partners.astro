@@ -19,7 +19,7 @@ import { PARTNERS } from '../data/partners.ts';
       {PARTNERS.map(partner => (
         <li class="partner-card fade-up">
           {partner.url
-            ? <a href={partner.url} target="_blank" rel="noopener">{partner.name} <span aria-hidden="true">↗</span></a>
+            ? <a href={partner.url} target="_blank" rel="noopener sponsored">{partner.name} <span aria-hidden="true">↗</span></a>
             : <span>{partner.name}</span>}
         </li>
       ))}

@@ -1,4 +1,6 @@
 // Community partners shown on /partners/. Add one entry per partner.
+// Every partner is a sponsor or a promotion exchange, so the page marks all
+// links rel="sponsored" as Google requires.
 // `url` is optional: a partner without a confirmed website shows as a name
 // only until one is added.
 
