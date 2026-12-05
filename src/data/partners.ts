@@ -1,15 +1,21 @@
 // Community partners shown on /partners/. Add one entry per partner.
+// `url` is optional: a partner without a confirmed website shows as a name
+// only until one is added.
 
 export interface Partner {
   name: string;
-  url: string;
-  description: string;
+  url?: string;
 }
 
 export const PARTNERS: Partner[] = [
-  {
-    name: 'Raleigh Parent',
-    url: 'https://www.raleighparent.com/',
-    description: 'A local guide for Triangle families: events, things to do, camps, classes, and deals around Raleigh, Durham, and Chapel Hill.',
-  },
+  { name: 'Raleigh Parent', url: 'https://www.raleighparent.com/' },
+  // Twinkling Trails sponsors and helpers, from the farm's Facebook thank-you post.
+  { name: 'Dolan Design HVAC & Plumbing' },
+  { name: 'Timber Moon Designs' },
+  { name: 'Sweetlilbands' },
+  { name: 'Hair Undone', url: 'https://www.hairundone.com/' },
+  { name: 'Thrifties of Louisburg' },
+  { name: 'Hunt Forest Resources, LLC' },
+  { name: 'Broken Lead Wood Works', url: 'https://www.brokenleadwoodworks.com/' },
+  { name: 'Two Dachshund Farm', url: 'https://twodachshundfarm.com/' },
 ];

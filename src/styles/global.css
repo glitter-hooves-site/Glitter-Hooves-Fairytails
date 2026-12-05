@@ -517,9 +517,9 @@ button.btn-rsvp { border: none; font-family: inherit; cursor: pointer; }
 
 /* -------------------- partners -------------------- */
 .partners-intro { max-width: 34rem; margin: 0 auto; color: var(--text-muted); line-height: 1.7; }
-.partner-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
-.partner-card { background: var(--cream); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
-.partner-card h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--forest); }
-.partner-card p { font-size: 0.92rem; line-height: 1.7; color: var(--text-muted); flex: 1; }
-.partner-card a { align-self: flex-start; font-size: 0.85rem; font-weight: 700; color: var(--plum); text-decoration: none; }
-.partner-card a:hover { text-decoration: underline; }
+.partner-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; max-width: 900px; margin: 2.5rem auto 0; }
+.partner-card { background: var(--cream); border: 1px solid var(--border); border-radius: 1rem; display: flex; }
+.partner-card > a, .partner-card > span { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; min-height: 5rem; padding: 1rem 1.25rem; font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--forest); text-decoration: none; }
+.partner-card a { transition: background 0.2s, color 0.2s; border-radius: inherit; }
+.partner-card a:hover { background: var(--blush-light); color: var(--plum); }
+.partner-card a span { padding-left: 0.35rem; font-size: 0.85rem; color: var(--plum); }

@@ -4,7 +4,7 @@ import { PARTNERS } from '../data/partners.ts';
 ---
 <BaseLayout
   title="Partners — Glitter Hooves & Fairytails"
-  description="The community partners who help Glitter Hooves & Fairytails reach Triangle families."
+  description="The local businesses and organizations who support Glitter Hooves & Fairytails."
 >
 
 <section>
@@ -12,15 +12,15 @@ import { PARTNERS } from '../data/partners.ts';
     <div class="section-header fade-up" style="text-align:center;">
       <span class="section-label">Partners</span>
       <h1 class="section-title">Our community partners</h1>
-      <p class="partners-intro">We're grateful for the local organizations that help families find their way to the farm.</p>
+      <p class="partners-intro">We're so grateful for the local businesses and organizations who help bring a little more magic to the farm.</p>
     </div>
 
     <ul class="partner-list">
       {PARTNERS.map(partner => (
         <li class="partner-card fade-up">
-          <h2>{partner.name}</h2>
-          <p>{partner.description}</p>
-          <a href={partner.url} target="_blank" rel="noopener">Visit {new URL(partner.url).hostname.replace(/^www\./, '')} ↗</a>
+          {partner.url
+            ? <a href={partner.url} target="_blank" rel="noopener">{partner.name} <span aria-hidden="true">↗</span></a>
+            : <span>{partner.name}</span>}
         </li>
       ))}
     </ul>
