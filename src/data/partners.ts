@@ -8,7 +8,7 @@ export interface Partner {
 }
 
 export const PARTNERS: Partner[] = [
-  { name: 'Raleigh Parent', url: 'https://www.raleighparent.com/' },
+  { name: 'Raleigh Parent', url: 'https://www.raleighparent.com/events/' },
   // Twinkling Trails sponsors and helpers, from the farm's Facebook thank-you post.
   { name: 'Dolan Design HVAC & Plumbing' },
   { name: 'Timber Moon Designs' },
