@@ -514,3 +514,12 @@ input.invalid, select.invalid, textarea.invalid { border-color: #ffb3ae !importa
 /* The Farm Connection Visits RSVP is a <button>, not a link: drop the
    browser's default button border and font so it matches the others. */
 button.btn-rsvp { border: none; font-family: inherit; cursor: pointer; }
+
+/* -------------------- partners -------------------- */
+.partners-intro { max-width: 34rem; margin: 0 auto; color: var(--text-muted); line-height: 1.7; }
+.partner-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); justify-content: center; gap: 1.5rem; margin-top: 2.5rem; }
+.partner-card { background: var(--cream); border: 1px solid var(--border); border-radius: 1.25rem; padding: 1.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+.partner-card h2 { font-family: 'Playfair Display', serif; font-size: 1.35rem; color: var(--forest); }
+.partner-card p { font-size: 0.92rem; line-height: 1.7; color: var(--text-muted); flex: 1; }
+.partner-card a { align-self: flex-start; font-size: 0.85rem; font-weight: 700; color: var(--plum); text-decoration: none; }
+.partner-card a:hover { text-decoration: underline; }
